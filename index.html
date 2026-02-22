@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mochammad Al Imron | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#0f0f14;
+  --amber:#d4a017;
+  --soft:#1a1a22;
+  --text:#eaeaf0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+}
+section{
+  padding:100px 10%;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+h1,h2{
+  font-family:'Playfair Display',serif;
+}
+nav{
+  position:fixed;
+  width:100%;
+  background:rgba(15,15,20,.85);
+  backdrop-filter:blur(10px);
+  padding:15px 10%;
+  display:flex;
+  justify-content:space-between;
+  z-index:1000;
+}
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  margin-left:20px;
+  transition:.3s;
+}
+nav a:hover{
+  color:var(--amber);
+}
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+.hero h1{
+  font-size:48px;
+}
+.hero p{
+  margin-top:20px;
+  opacity:.8;
+}
+.btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 28px;
+  border:1px solid var(--amber);
+  color:var(--amber);
+  text-decoration:none;
+  transition:.3s;
+}
+.btn:hover{
+  background:var(--amber);
+  color:#000;
+  box-shadow:0 0 20px var(--amber);
+}
+.blob{
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle,var(--amber),transparent);
+  border-radius:50%;
+  filter:blur(120px);
+  animation:pulse 6s infinite ease-in-out;
+  z-index:-1;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+.card{
+  background:var(--soft);
+  padding:30px;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 25px rgba(212,160,23,.4);
+}
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:.6;
+}
+.loading{
+  display:inline-block;
+}
+.loading span{
+  animation:dot 1.5s infinite;
+}
+.loading span:nth-child(2){animation-delay:.2s}
+.loading span:nth-child(3){animation-delay:.4s}
+@keyframes dot{
+  0%,80%,100%{opacity:0}
+  40%{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div><strong>Mochammad Al Imron</strong></div>
+  <div>
+    <a href="#about">Tentang</a>
+    <a href="#karya">Karya</a>
+    <a href="#ai">AI</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="blob"></div>
+  <div>
+    <h1>Merangkai Makna, Membangun Masa Depan</h1>
+    <p>Portofolio Artistik • Filosofis • Jawa Modern • AI Powered</p>
+    <a href="#about" class="btn">Jelajahi</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Tentang Saya</h2>
+  <p style="margin-top:20px; max-width:700px;">
+  Saya adalah pendidik dan kreator yang memadukan budaya Jawa,
+  refleksi filosofis, dan teknologi AI untuk membangun karya yang
+  bermakna dan berdampak.
+  </p>
+</section>
+
+<section id="karya">
+  <h2>Karya & Proyek</h2>
+  <div class="cards">
+    <div class="card">Aplikasi Edukasi Interaktif</div>
+    <div class="card">Desain Sistem e-UKS Digital</div>
+    <div class="card">Eksplorasi AI & Budaya</div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>AI Experience</h2>
+  <p style="margin-top:20px;">
+  Menggabungkan kecerdasan buatan dengan nilai budaya untuk
+  menciptakan pengalaman digital yang reflektif dan elegan.
+  </p>
+  <p class="loading" style="margin-top:20px;">
+    AI sedang memproses<span>.</span><span>.</span><span>.</span>
+  </p>
+</section>
+
+<section id="kontak">
+  <h2>Kolaborasi & Kontak</h2>
+  <p style="margin-top:20px;">
+  Mari membangun sesuatu yang bermakna bersama.
+  </p>
+  <a href="mailto:emailanda@gmail.com" class="btn">Hubungi Saya</a>
+</section>
+
+<footer>
+  © 2026 Mochammad Al Imron — Built with Vision & Intelligence
+</footer>
+
+<script>
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+</script>
+
+</body>
+</html>
